@@ -1,10 +1,19 @@
+import { Suspense } from "react";
 import { LinkList } from "../../components/link-list";
+import { LoadingPage } from "../../components/loading-page";
 import { Config } from "../../config";
 import { getLinks } from "../../rss";
 
-export default async function FeedPage(props: PageProps<"/feed">) {
-	const searchParams = await props.searchParams;
-	const rawConfig = searchParams.config;
+export default function FeedPage(props: PageProps<"/feed">) {
+	return (
+		<Suspense fallback={<LoadingPage />}>
+			<FeedContent searchParams={props.searchParams} />
+		</Suspense>
+	);
+}
+
+async function FeedContent({ searchParams }: Pick<PageProps<"/feed">, "searchParams">) {
+	const rawConfig = (await searchParams).config;
 
 	// TODO: on missing or invalid config, open a form to edit it
 	if (typeof rawConfig !== "string") {

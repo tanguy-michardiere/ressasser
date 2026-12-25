@@ -3,12 +3,15 @@ import type { NextConfig } from "next";
 import { headers } from "./headers.config";
 
 let nextConfig: NextConfig = {
+	agentRules: false,
+	experimental: { agentUpgrade: false },
 	// type checking is done in CI
 	typescript: { ignoreBuildErrors: true },
 	typedRoutes: true,
 	reactStrictMode: true,
 	reactCompiler: true,
 	cacheComponents: true,
+	partialPrefetching: true,
 	headers() {
 		return Promise.resolve([{ headers, source: "/:path*" }]);
 	},

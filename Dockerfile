@@ -21,7 +21,8 @@ FROM node:24-alpine AS runner
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1 \
     NODE_ENV=production \
-    ANALYTICS=false
+    ANALYTICS=false \
+    SPEED_INSIGHTS=false
 
 RUN addgroup --system --gid 1001 nodejs
 RUN adduser --system --uid 1001 nextjs
