@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { ClientAnalytics } from "../components/client-analytics";
 import { env } from "../env";
 
@@ -20,6 +21,7 @@ export default function RootLayout(props: LayoutProps<"/">) {
 			<body className={`${inter.variable} antialiased`}>
 				{props.children}
 				{env.ANALYTICS && <ClientAnalytics />}
+				{env.SPEED_INSIGHTS && <SpeedInsights />}
 			</body>
 		</html>
 	);

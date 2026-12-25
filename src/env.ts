@@ -6,6 +6,7 @@ export const env = createEnv({
 		NODE_ENV: z.enum(["development", "production", "test"]),
 		LOG_LEVEL: z.enum(["debug", "info", "warning", "error", "silent"]).default("warning"),
 		ANALYTICS: z.stringbool().default(true),
+		SPEED_INSIGHTS: z.stringbool().default(true),
 	},
 	emptyStringAsUndefined: true,
 	experimental__runtimeEnv: {},

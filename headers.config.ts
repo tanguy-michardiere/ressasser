@@ -13,9 +13,10 @@ const contentSecurityPolicy: Record<string, string[]> = {
 	"font-src": [self],
 	"form-action": [self],
 	"frame-ancestors": [none],
+	"frame-src": ["vercel.live"],
 	"img-src": [self, blob, data],
 	"object-src": [none],
-	"script-src": [self, unsafeEval, unsafeInline],
+	"script-src": [self, unsafeEval, unsafeInline, "vercel.live"],
 	"style-src": [self, unsafeInline],
 };
 
